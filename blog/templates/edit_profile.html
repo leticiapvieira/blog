@@ -1,12 +1,16 @@
 {# blog\templates\edit_profile.html #}
+
 {% extends '_base.html' %}
+
 {% block content %}
 
 <h2 class="mb-4">Editar perfil</h2>
+
 <div class="container-form">
     <form method="POST" enctype="multipart/form-data">
 
         {% csrf_token %}
+
         {% for field in form %}
 
         <div class="mb-3">
@@ -16,7 +20,7 @@
             {% if field.name == 'image' %}
                 {% if field.value %}
                     <div class="mb-2 text-center profile-edit-image">
-                        <img src="{{ field.value.url|default:default_image }}" alt="Foto atual" class="img-thumbnail">
+                        <img src="{{ field.value.url }}" alt="Foto atual" class="img-thumbnail">
                     </div>
                 {% endif %}
             {% endif %}
