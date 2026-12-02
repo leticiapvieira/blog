@@ -1,7 +1,9 @@
 {% extends '_base.html' %}
 {% block content %}
 <section>
-    <h2 class="mb-4">Alterar Senha</h2>
+    {# <h2 class="mb-4">Alterar Senha</h2>#}
+        <p>Preencha os campos abaixo para alterar sua senha de acesso ao {{ site_name }}. Observe as restrições para criar a nova senha.</p>
+
     <div class="container-form">
         <form method="POST">
             {% csrf_token %}
