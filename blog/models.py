@@ -113,6 +113,7 @@ class Post(models.Model):
     views = models.IntegerField('Visualizações', default=0)
     is_active = models.BooleanField('Ativo', default=True)
     is_deleted = models.BooleanField('Excluído', default=False)
+    allow_comments = models.BooleanField('Permitir comentários', default=True)
 
     objects = PostManager()         # Por padrão, só posts não apagados
     all_objects = models.Manager()  # Permite acesso irrestrito, incluindo posts apagados
@@ -124,10 +125,12 @@ class Post(models.Model):
     def __str__(self):
         return self.title
 
+
 class ContactManager(models.Manager):
     # Oculta somente contatos com `is_deleted=True`
     def get_queryset(self):
         return super().get_queryset().filter(is_deleted=False)
+
 
 class Contact(models.Model):
     STATUS_CHOICES = [
@@ -144,6 +147,7 @@ class Contact(models.Model):
     message = models.TextField('Mensagem')
     status = models.CharField('Status', max_length=10, choices=STATUS_CHOICES, default='recebido')
     is_deleted = models.BooleanField('Apagado?', default=False)
+
     objects = ContactManager()        # padrão (Admin, views, etc.)
     all_objects = models.Manager()    # traz tudo, inclusive apagados
 
@@ -154,3 +158,34 @@ class Contact(models.Model):
 
     def __str__(self):
         return f'{self.subject} ({self.name})'
+
+
+class CommentManager(models.Manager):
+    """Manager padrão: esconde comentários com is_deleted=True (inclusive no Admin)."""
+
+    def get_queryset(self):
+        return super().get_queryset().filter(is_deleted=False)
+
+
+class Comment(models.Model):
+    post = models.ForeignKey(
+        'Post', on_delete=models.CASCADE, related_name='comments'
+    )
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='comments'
+    )
+    text = models.TextField('comentário', max_length=1000)
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_active = models.BooleanField('ativo', default=True)
+    is_deleted = models.BooleanField('apagado', default=False)
+
+    objects = CommentManager()
+    all_objects = models.Manager()
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'comentário'
+        verbose_name_plural = 'comentários'
+
+    def __str__(self):
+        return f'{self.user} em "{self.post}" ({self.created_at:%d/%m/%Y})'
