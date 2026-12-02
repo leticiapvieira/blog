@@ -26,15 +26,15 @@
             <div class="collapse navbar-collapse" id="mynavbar">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Início</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#content">Conteúdo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'contacts' %}">Faça Contato</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Sobre</a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#about_site">Sobre o site</a></li>
+                            <li><a class="dropdown-item" href="{% url 'sobre_site.html' %}">Sobre o site</a></li>
                             <li><a class="dropdown-item" href="#about_author">Sobre o autor</a></li>
                             <li><a class="dropdown-item" href="#policies">Políticas de privacidade</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{% url 'contacts' %}">Faça contato</a></li>
+                      
+                           
                         </ul>
                     </li>
                 </ul>

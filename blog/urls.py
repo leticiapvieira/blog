@@ -27,4 +27,6 @@ urlpatterns = [
         views.PasswordChangeView.as_view(),
         name='password_change'
     ),
+
+    path('sobre/site/', views.sobre_site, name='sobre_site'),
 ]
