@@ -28,5 +28,6 @@ urlpatterns = [
         name='password_change'
     ),
 
-    path('sobre/site/', views.sobre_site, name='sobre_site'),
+    path('intro/', views.intro, name='intro'),
+
 ]
