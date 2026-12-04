@@ -28,6 +28,10 @@ urlpatterns = [
         name='password_change'
     ),
 
+        # Página de pesquisa
+    path('search/', views.search, name='search'),                      
+
+        # Sobre o site, sobre o autor, política de privacidade
     path('intro/', views.intro, name='intro'),
 
 ]

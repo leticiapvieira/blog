@@ -15,6 +15,8 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
+
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -23,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-u^gre3l9j==56qdm_g52(i5f2wcqptnlglhd9f)f3ml6tkweun'
+SECRET_KEY = os.getenv('SECRET_KEY', '')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -165,3 +167,9 @@ LOGIN_URL = 'home'
 
 # Id do site (Blog) para personalizar o nome nos e-mails
 SITE_ID = 1
+
+# Proprietário, listado na mensagem de copyright no rodapé
+OWNERNAME = 'Joca da Silva'
+
+# Intervalo mínimo entre duas contagens de visualização do mesmo post em minutos
+VIEW_INTERVAL = 30
