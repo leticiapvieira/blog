@@ -1,3 +1,5 @@
+{# blog\templates\home.html #}
+
 {% extends '_base.html' %}
 
 {% block content %}
@@ -23,22 +25,22 @@
                     <p class="card-text flex-grow-1">{{ post.summary }}</p>
                 </div>
                 <div class="card-footer d-grid text-center">
-                    <a href="{% url 'post_detail' id=post.id %}">Ver post</a>
+                    <small><a href="{% url 'post_detail' id=post.id %}">Ver post</a></small>
                 </div>
             </div>
 
         </div>
-       
+
         {% empty %}
 
         {# `empty` acontece quando o iterable `post` está vazio #}
         <p>Nenhum post cadastrado ainda.</p>
 
         {% endfor %}
-        
+
     </div>
 
 </section>
- {% endblock %}
+{% endblock %}
 
 {% block aside %}{% endblock %}

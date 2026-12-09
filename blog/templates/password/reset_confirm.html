@@ -1,11 +1,12 @@
 {% extends '_base.html' %}
-{% block content %}
 
+{% block content %}
 <section>
     {# <h2 class="mb-4">Criar nova senha</h2> #}
     <div class="container-form">
         
         {% if validlink %}
+
         <p>Informe sua nova senha nos campos abaixo.</p>
         <form method="POST">
             {% csrf_token %}
@@ -20,12 +21,17 @@
             {% endfor %}
             <button type="submit" class="btn btn-primary">Salvar nova senha</button>
         </form>
-        
+
         {% else %}
+
         <div class="alert alert-danger">Este link de recuperação é inválido ou expirou.</div>
         <a href="{% url 'password_reset' %}" class="btn btn-primary">Solicitar novo link</a>
+
         {% endif %}
+
     </div>
 </section>
+
 {% endblock %}
+
 {% block aside %}{% endblock %}
