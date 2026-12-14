@@ -1,50 +1,582 @@
-body { background-color: rgb(23, 91, 94); }
-a { color: steelblue; text-decoration: none; }
-a:hover { color: orangered; }
-body>header { background-color: orange; margin-top: 4.5rem; }
-body>header i { font-size: 4rem; }
-body>main { margin-top: .8rem; }
-body>footer { margin-top: .7rem; }
-.navbar-brand { font-size: 1.5rem; }
-.footer-top a { color: rgb(132, 191, 240); text-decoration: none; margin-left: .7rem; }
-.footer-top a:hover { color: var(--bs-warning); }
-.footer-botton a { color: var(--bs-light); }
-.footer-botton a:hover { color: var(--bs-warning); }
-.main-article-section { border-radius: .4rem; }
-.main-aside { border-radius:.4rem; }
-.login-out { border-top: 1px dotted grey; border-bottom: 1px dotted grey; }
-.login-out img { width: 2rem; height: 2rem; }
-.login-out a { color: rgb(177, 177, 177); }
-.login-out a:hover { color: var(--bs-white); }
-.profile-auto-width { width: 100%; margin: auto; }
-.container-form, .container-search { margin: auto; }
-.profile-edit-image img { max-width: 200px; max-height: 200px; object-fit: cover; }
-.search-img-aside { height: 40px; }
+
+/* =========================================
+   1. IDENTIDADE VISUAL
+========================================= */
+
+:root {
+    --cor-marinho: #14243D;
+    --cor-marinho-claro: #203957;
+    --cor-dourado: #C6A04A;
+    --cor-dourado-hover: #A98230;
+    --cor-branco: #FFFFFF;
+    --cor-fundo: #F3F5F8;
+    --cor-texto: #263449;
+    --cor-cinza: #6B7280;
+}
+
+/* =========================================
+   2. CONFIGURAÇÕES GERAIS
+========================================= */
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--cor-marinho-claro);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--cor-dourado-hover);
+}
+
+/* =========================================
+   3. MENU DE NAVEGAÇÃO
+========================================= */
+
+.navbar {
+    background-color: var(--cor-marinho) !important;
+    box-shadow: 0 4px 15px rgba(20, 36, 61, 0.15);
+    z-index: 1030;
+}
+
+.navbar-brand {
+    font-size: 1.7rem;
+    color: var(--cor-dourado) !important;
+}
+
+.navbar-brand:hover {
+    color: var(--cor-branco) !important;
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    transition: all 0.2s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: var(--cor-dourado);
+}
+
+.navbar .dropdown-menu {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.navbar .dropdown-item:hover {
+    background-color: var(--cor-fundo);
+    color: var(--cor-dourado-hover);
+}
+
+.navbar .btn-warning {
+    background-color: var(--cor-dourado);
+    border-color: var(--cor-dourado);
+    color: var(--cor-marinho);
+}
+
+/* =========================================
+   4. CABEÇALHO
+========================================= */
+
+body > header {
+    background-color: var(--cor-branco);
+    color: var(--cor-marinho);
+    margin-top: 4.5rem;
+    border-bottom: 3px solid var(--cor-dourado);
+    box-shadow: 0 3px 12px rgba(20, 36, 61, 0.06);
+}
+
+body > header h1 {
+    color: var(--cor-marinho);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+body > header i {
+    font-size: 3rem;
+    color: var(--cor-dourado);
+}
+
+/* =========================================
+   5. CONTEÚDO PRINCIPAL
+========================================= */
+
+body > main {
+    margin-top: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.main-article-section {
+    background-color: var(--cor-branco) !important;
+    border-radius: 12px;
+    padding: 1.5rem !important;
+    box-shadow: 0 3px 15px rgba(20, 36, 61, 0.05);
+    min-width: 0;
+}
+
+.main-aside {
+    background-color: #E8ECF2 !important;
+    border-radius: 12px;
+}
+
+/* =========================================
+   6. BOTÕES
+========================================= */
+
+.btn-warning {
+    background-color: var(--cor-dourado);
+    border-color: var(--cor-dourado);
+    color: var(--cor-marinho);
+    font-weight: 600;
+}
+
+.btn-warning:hover {
+    background-color: var(--cor-dourado-hover);
+    border-color: var(--cor-dourado-hover);
+    color: var(--cor-branco);
+}
+
+.btn-primary {
+    background-color: var(--cor-marinho);
+    border-color: var(--cor-marinho);
+}
+
+.btn-primary:hover {
+    background-color: var(--cor-marinho-claro);
+    border-color: var(--cor-marinho-claro);
+}
+
+/* =========================================
+   7. FORMULÁRIOS E CAMPOS
+========================================= */
+
+.form-control,
+.form-select {
+    border-radius: 7px;
+    border-color: #D9DEE7;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--cor-dourado);
+    box-shadow: 0 0 0 0.2rem rgba(198, 160, 74, 0.18);
+}
+
+/* =========================================
+   8. LOGIN E PERFIL
+========================================= */
+
+.login-out {
+    border-top: 1px dotted #718096;
+    border-bottom: 1px dotted #718096;
+}
+
+.login-out img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: cover;
+}
+
+.login-out a {
+    color: #E5E7EB;
+}
+
+.login-out a:hover {
+    color: var(--cor-dourado);
+}
+
+.profile-auto-width {
+    width: 100%;
+    margin: auto;
+}
+
+.profile-edit-image img {
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: cover;
+}
+
+/* =========================================
+   9. PESQUISA
+========================================= */
+
+.container-form,
+.container-search {
+    margin: auto;
+}
+
+.search-img-aside {
+    height: 40px;
+}
+
+/* =========================================
+   10. RODAPÉ
+========================================= */
+
+body > footer {
+    margin-top: 1rem;
+    background-color: var(--cor-marinho) !important;
+    color: var(--cor-branco);
+    border-top: 3px solid var(--cor-dourado);
+}
+
+.footer-top h5 {
+    color: var(--cor-dourado);
+    font-weight: 600;
+}
+
+.footer-top a {
+    color: #D6DFEA;
+    text-decoration: none;
+    margin-left: 0.7rem;
+    transition: color 0.2s ease;
+}
+
+.footer-top a:hover {
+    color: var(--cor-dourado);
+}
+
+.footer-botton a {
+    color: var(--cor-branco);
+}
+
+.footer-botton a:hover {
+    color: var(--cor-dourado);
+}
+
+/* =========================================
+   11. MODAL DE LOGIN
+========================================= */
+
+.modal-content {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.modal-header {
+    background-color: var(--cor-marinho);
+    color: var(--cor-branco);
+}
+
+.modal-header .modal-title {
+    color: var(--cor-branco);
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+.modal-footer {
+    background-color: var(--cor-fundo);
+}
+
+/* =========================================
+   12. RESPONSIVIDADE
+========================================= */
+
 @media screen and (min-width: 576px) {
-    /* sm */
-    .auto-width { width: 90%; }
-    .search-img-thumbnail { height: 60px; }
+     /* sm */
+    .auto-width {
+        width: 90%;
+    }
+
+    .search-img-thumbnail {
+        height: 60px;
+    }
+
 }
-@media screen and (min-width: 768px) {
-    /* md */
-    .main-aside { min-width: 250px; max-width: 250px;}
-        .login-out { border: none; }
-    .profile-auto-width { width: 100%; }
-    .search-img-thumbnail { height: auto; }
+
+
+/* Ajustes do menu em telas médias */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+
+    .navbar .nav-link {
+        font-size: 0.82rem;           /* Diminui o tamanho da fonte */
+        white-space: nowrap;          /* Impede que o texto quebre em outra linha. */
+        padding-left: 0.4rem;         /* Diminui o espaço interno à esquerda */
+        padding-right: 0.4rem;        /* Diminui o espaço interno à direita. */
+    }
+
+    .navbar .nav-link i {
+        font-size: 0.85rem;
+    }
+
 }
+
+
 @media screen and (min-width: 992px) {
     /* lg */
-    .profile-auto-width { width: 75%; }
-    .container-form { width: 75%; }
-    .search-img-thumbnail { height: 60px; }    
+    .profile-auto-width {
+        width: 75%;
+    }
+
+    .container-form {
+        width: 75%;
+    }
+
+    .search-img-thumbnail {
+        height: 60px;
+    }
+
 }
+
 @media screen and (min-width: 1200px) {
-    /* xg */
-    .profile-auto-width { width: 50%; }
-    .container-form { width: 65%; }
-    .container-search { width: 75%; }
+     /* xg */
+    .profile-auto-width {
+        width: 50%;
+    }
+
+    .container-form {
+        width: 65%;
+    }
+
+    .container-search {
+        width: 75%;
+    }
+
 }
+
 @media screen and (min-width: 1400px) {
     /* xxg */
-    .container-form { width: 50%; }
+    .container-form {
+        width: 50%;
+    }
+
+}
+
+/* =========================================
+   13. ACESSIBILIDADE
+========================================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--cor-dourado);
+    outline-offset: 3px;
+}
+
+
+
+/* ========================================
+   PÁGINA INICIAL - BLOG
+======================================== */
+
+/* Apresentação */
+.home-section {
+    padding-bottom: 2rem;
+}
+
+.home-intro {
+    padding: 2rem 0 1rem;
+}
+
+.home-eyebrow {
+    color: #C6A04A;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.home-title {
+    color: #14243D;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-top: 0.7rem;
+}
+
+.home-description {
+    color: #64748b;
+    font-size: 1.05rem;
+    max-width: 650px;
+    line-height: 1.7;
+}
+
+/* Quantidade de postagens */
+.home-post-count {
+    display: flex;
+    justify-content: flex-end;
+    color: #14243D;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.home-post-count span {
+    background-color: #f1f4f8;
+    border-left: 3px solid #C6A04A;
+    padding: 0.7rem 1rem;
+    border-radius: 0.3rem;
+}
+
+/* Cards */
+.blog-card {
+    border: 1px solid #e5e9ef;
+    border-radius: 0.7rem;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 3px 12px rgba(20, 36, 61, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(20, 36, 61, 0.13);
+}
+
+/* Imagens */
+.blog-card-image {
+    height: 190px;
+    overflow: hidden;
+    background-color: #edf0f4;
+}
+
+.blog-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.blog-card:hover .blog-card-image img {
+    transform: scale(1.04);
+}
+
+/* Título e resumo */
+.blog-card-title {
+    color: #14243D;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.blog-card-summary {
+    color: #64748b;
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+/* Botão */
+.btn-blog {
+    background-color: #14243D;
+    color: #fff;
+    border: 1px solid #14243D;
+    border-radius: 0.35rem;
+    padding: 0.65rem 1rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-blog:hover {
+    background-color: #C6A04A;
+    border-color: #C6A04A;
+    color: #14243D;
+}
+
+/* Quando não existem postagens */
+.empty-posts {
+    text-align: center;
+    padding: 3rem 1rem;
+    background-color: #f1f4f8;
+    border-radius: 0.7rem;
+    color: #64748b;
+}
+
+.empty-posts i {
+    font-size: 3rem;
+    color: #C6A04A;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.empty-posts h3 {
+    color: #14243D;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* Ajustes para telas pequenas */
+@media screen and (max-width: 575px) {
+    .home-intro {
+        padding-top: 1rem;
+    }
+
+    .home-post-count {
+        justify-content: flex-start;
+    }
+
+    .blog-card-image {
+        height: 210px;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE DA LATERAL DAS POSTAGENS
+======================================== */
+
+.post-sidebar {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.post-sidebar h5 {
+    overflow-wrap: anywhere;
+}
+
+/* Links das postagens relacionadas */
+.post-sidebar .list-group-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+}
+
+/* Imagens dos links */
+.post-sidebar .list-group-item img {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    flex: 0 0 40px;
+    object-fit: cover;
+}
+
+/* Títulos dos links */
+.post-sidebar .list-group-item small {
+    min-width: 0;
+    flex: 1 1 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Ajustes específicos para tablets e telas médias */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+
+    .main-aside {
+        min-width: 0;
+        max-width: 250px;
+        width: 250px;
+    }
+
+    .post-sidebar h5 {
+        font-size: 1rem;
+    }
+
+    .post-sidebar .list-group-item {
+        padding: 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .post-sidebar .list-group-item img {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        flex-basis: 35px;
+    }
 }

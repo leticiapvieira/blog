@@ -75,7 +75,7 @@
 {# Imagem padrão caso o usuário não tenha imagem. #}
 {% static 'img/anonimous.png' as default_image %}
 
-<aside>
+<aside class="post-sidebar">
 
     <h5>{{ post.user.name|default:post.user.username }}</h5>
     <img src="{{ post.user.image_url }}" alt="{{ post.user.name }}" class="img-fluid rounded mx-auto d-block mt-2">
