@@ -580,3 +580,750 @@ button:focus-visible {
         flex-basis: 35px;
     }
 }
+
+/* ========================================
+   PÁGINA DE DETALHES DA POSTAGEM
+======================================== */
+
+.post-detail {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Cabeçalho */
+.post-header {
+    padding: 1rem 0 1.5rem;
+}
+
+.post-eyebrow {
+    color: #C6A04A;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.post-title {
+    color: #14243D;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0.8rem 0;
+    overflow-wrap: anywhere;
+}
+
+.post-summary {
+    color: #64748b;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 1.3rem;
+}
+
+/* Informações da postagem */
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.3rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e9ef;
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.post-meta i {
+    color: #C6A04A;
+    margin-right: 0.3rem;
+}
+
+/* Imagem principal */
+.post-featured-image {
+    margin: 0 0 2rem;
+    overflow: hidden;
+    border-radius: 0.7rem;
+    background-color: #f1f4f8;
+}
+
+.post-featured-image img {
+    display: block;
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+}
+
+/* Texto da postagem */
+.post-content {
+    color: #334155;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.post-content p {
+    margin-bottom: 1.3rem;
+}
+
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+    color: #14243D;
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.post-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+}
+
+.post-content iframe,
+.post-content video {
+    max-width: 100%;
+}
+
+.post-content pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.post-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Comentários */
+.post-comments {
+    min-width: 0;
+}
+
+.comments-title {
+    color: #14243D;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.comment-card {
+    border: 1px solid #e5e9ef;
+    border-radius: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+.comment-card .card-footer {
+    background-color: #f8fafc;
+}
+
+/* Telas pequenas */
+@media screen and (max-width: 575px) {
+
+    .post-header {
+        padding-top: 0.5rem;
+    }
+
+    .post-meta {
+        gap: 0.7rem;
+        font-size: 0.78rem;
+    }
+
+    .post-content {
+        font-size: 1rem;
+    }
+
+    .post-featured-image img {
+        max-height: 300px;
+    }
+}
+
+/* ========================================
+   PERFIL DO USUÁRIO
+======================================== */
+
+.user-profile {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Cabeçalho */
+.profile-heading {
+    padding: 1rem 0;
+}
+
+.profile-heading h2 {
+    color: #14243D;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-top: 0.5rem;
+}
+
+.profile-heading p {
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+/* Cartão principal */
+.profile-card {
+    background-color: #f1f4f8;
+    border: 1px solid #e5e9ef;
+    border-radius: 0.8rem;
+    padding: 2rem;
+}
+
+/* Foto */
+.profile-avatar {
+    width: 180px;
+    height: 180px;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    box-shadow: 0 4px 15px rgba(20, 36, 61, 0.12);
+}
+
+.profile-name {
+    color: #14243D;
+    font-size: 1.35rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.profile-username {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* Informações */
+.profile-info-title {
+    color: #14243D;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.profile-info-title i {
+    color: #C6A04A;
+}
+
+.profile-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.profile-info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid #dce2e9;
+    min-width: 0;
+}
+
+.profile-info-item span {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.profile-info-item strong {
+    color: #14243D;
+    font-size: 0.9rem;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Ações do perfil */
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+}
+
+.profile-actions form {
+    margin: 0;
+}
+
+.btn-profile-secondary {
+    background-color: #fff;
+    color: #14243D;
+    border: 1px solid #14243D;
+    padding: 0.65rem 1rem;
+    font-weight: 600;
+}
+
+.btn-profile-secondary:hover {
+    background-color: #14243D;
+    color: #fff;
+}
+
+.btn-profile-danger {
+    background-color: #fff;
+    color: #b42318;
+    border: 1px solid #b42318;
+    padding: 0.65rem 1rem;
+    font-weight: 600;
+}
+
+.btn-profile-danger:hover {
+    background-color: #b42318;
+    color: #fff;
+}
+
+/* Título da seção de postagens */
+.profile-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.profile-section-heading h3 {
+    color: #14243D;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-top: 0.4rem;
+}
+
+.profile-post-label {
+    color: #64748b;
+    background-color: #f1f4f8;
+    border-radius: 0.4rem;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+/* Barra lateral */
+.profile-sidebar {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.profile-sidebar h5 {
+    color: #14243D;
+    font-weight: 700;
+}
+
+.profile-sidebar .list-group-item {
+    overflow-wrap: anywhere;
+}
+
+.profile-sidebar-logout {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: #14243D;
+    font: inherit;
+    cursor: pointer;
+}
+
+.profile-sidebar-logout:hover {
+    color: #C6A04A;
+}
+
+/* Responsividade */
+@media screen and (max-width: 767px) {
+
+    .profile-card {
+        padding: 1.2rem;
+    }
+
+    .profile-avatar {
+        width: 150px;
+        height: 150px;
+    }
+
+    .profile-info-item {
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .profile-info-item strong {
+        text-align: left;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .profile-actions .btn,
+    .profile-actions form,
+    .profile-actions form button {
+        width: 100%;
+    }
+
+    .profile-heading h2 {
+        font-size: 1.7rem;
+    }
+}
+/* ========================================
+   LAYOUT PRINCIPAL E BARRA LATERAL
+======================================== */
+
+/* Tablets: conteúdo e lateral empilhados */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+
+    .main-aside {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+}
+
+/* Computadores: conteúdo e lateral lado a lado */
+@media screen and (min-width: 992px) {
+
+    .main-aside {
+        width: 250px;
+        min-width: 250px;
+        max-width: 250px;
+        flex-shrink: 0;
+    }
+
+}
+
+/* ========================================
+   EDIÇÃO DO PERFIL
+======================================== */
+
+.edit-profile-section {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Cabeçalho */
+.edit-profile-heading {
+    padding: 1rem 0;
+}
+
+.edit-profile-heading h2 {
+    color: #14243D;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-top: 0.5rem;
+}
+
+.edit-profile-heading p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* Cartão do formulário */
+.edit-profile-card {
+    background-color: #fff;
+    border: 1px solid #e5e9ef;
+    border-radius: 0.8rem;
+    padding: 2rem;
+    box-shadow: 0 3px 12px rgba(20, 36, 61, 0.06);
+}
+
+.edit-profile-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+.edit-profile-card-heading i {
+    color: #C6A04A;
+    font-size: 1.5rem;
+}
+
+.edit-profile-card-heading h3 {
+    color: #14243D;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.edit-profile-instruction {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin: 1.2rem 0;
+    line-height: 1.6;
+}
+
+/* Campos */
+.edit-profile-field {
+    margin-bottom: 1.4rem;
+    min-width: 0;
+}
+
+.profile-edit-form .form-label {
+    color: #14243D;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.profile-edit-form input:not([type="checkbox"]):not([type="radio"]),
+.profile-edit-form textarea,
+.profile-edit-form select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.4rem;
+    background-color: #fff;
+    color: #14243D;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.profile-edit-form input:focus,
+.profile-edit-form textarea:focus,
+.profile-edit-form select:focus {
+    border-color: #C6A04A;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(198, 160, 74, 0.18);
+}
+
+.profile-edit-form input[type="checkbox"],
+.profile-edit-form input[type="radio"] {
+    accent-color: #14243D;
+}
+
+.profile-edit-form input[type="file"] {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.profile-edit-form .form-text {
+    color: #64748b;
+    font-size: 0.82rem;
+    margin-top: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+/* Foto atual */
+.current-profile-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background-color: #f1f4f8;
+    border-radius: 0.6rem;
+}
+
+.current-profile-image img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    box-shadow: 0 3px 12px rgba(20, 36, 61, 0.12);
+}
+
+.current-profile-image span {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+/* Botões */
+.edit-profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #e5e9ef;
+}
+
+.btn-edit-cancel {
+    background-color: #fff;
+    color: #14243D;
+    border: 1px solid #14243D;
+    padding: 0.65rem 1rem;
+    font-weight: 600;
+}
+
+.btn-edit-cancel:hover {
+    background-color: #14243D;
+    color: #fff;
+}
+
+/* Responsividade */
+@media screen and (max-width: 575px) {
+
+    .edit-profile-card {
+        padding: 1.2rem;
+    }
+
+    .edit-profile-heading h2 {
+        font-size: 1.7rem;
+    }
+
+    .edit-profile-actions {
+        flex-direction: column;
+    }
+
+    .edit-profile-actions .btn {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   CADASTRO DE USUÁRIO
+======================================== */
+
+.register-section {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.register-heading {
+    padding: 1rem 0;
+}
+
+.register-heading h2 {
+    color: #14243D;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-top: 0.5rem;
+}
+
+.register-heading p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* Cartão */
+.register-card {
+    background-color: #fff;
+    border: 1px solid #e5e9ef;
+    border-radius: 0.8rem;
+    padding: 2rem;
+    box-shadow: 0 3px 12px rgba(20, 36, 61, 0.06);
+}
+
+.register-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+.register-card-heading i {
+    color: #C6A04A;
+    font-size: 1.5rem;
+}
+
+.register-card-heading h3 {
+    color: #14243D;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.register-instruction {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin: 1.2rem 0;
+}
+
+/* Campos */
+.register-field {
+    margin-bottom: 1.4rem;
+    min-width: 0;
+}
+
+.register-form .form-label {
+    color: #14243D;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.register-form input:not([type="checkbox"]):not([type="radio"]),
+.register-form textarea,
+.register-form select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.4rem;
+    background-color: #fff;
+    color: #14243D;
+}
+
+.register-form input:focus,
+.register-form textarea:focus,
+.register-form select:focus {
+    border-color: #C6A04A;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(198, 160, 74, 0.18);
+}
+
+.register-form input[type="checkbox"],
+.register-form input[type="radio"] {
+    accent-color: #14243D;
+}
+
+.register-form input[type="file"] {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.register-form .form-text {
+    color: #64748b;
+    font-size: 0.82rem;
+    margin-top: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+/* Botões */
+.register-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #e5e9ef;
+}
+
+.btn-register-cancel {
+    background-color: #fff;
+    color: #14243D;
+    border: 1px solid #14243D;
+    padding: 0.65rem 1rem;
+    font-weight: 600;
+}
+
+.btn-register-cancel:hover {
+    background-color: #14243D;
+    color: #fff;
+}
+
+/* Barra lateral */
+.register-sidebar {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.register-sidebar h5 {
+    color: #14243D;
+    font-weight: 700;
+}
+
+/* Celulares */
+@media screen and (max-width: 575px) {
+
+    .register-card {
+        padding: 1.2rem;
+    }
+
+    .register-heading h2 {
+        font-size: 1.7rem;
+    }
+
+    .register-actions {
+        flex-direction: column;
+    }
+
+    .register-actions .btn {
+        width: 100%;
+    }
+}

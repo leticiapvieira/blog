@@ -3,72 +3,160 @@
 {% extends '_base.html' %}
 {% load static %}
 {% load blog_tags %}
-{% block content %}
-<article>
 
+{% block content %}
+
+<article class="post-detail">
+
+    <!-- Título da postagem -->
+    <header class="post-header">
+
+        <span class="post-eyebrow">
+            ARTIGO
+        </span>
+
+        {% if post.summary %}
+        <h1 class="post-summary">
+            {{ post.summary }}
+        </h1>
+        {% endif %}
+
+        <!-- Informações da publicação -->
+        <div class="post-meta">
+
+            <span>
+                <i class="bi bi-person-circle"></i>
+                {{ post.user.name|default:post.user.username }}
+            </span>
+
+            <span>
+                <i class="bi bi-calendar3"></i>
+                {{ post.created_at|date:"d/m/Y" }}
+            </span>
+
+            <span>
+                <i class="bi bi-clock"></i>
+                {{ post.created_at|date:"H:i" }}
+            </span>
+
+        </div>
+
+    </header>
+
+    <!-- Imagem principal -->
     {% if post.thumbnail %}
-    <div class="text-center">
-        <img src="{{ post.thumbnail }}" alt="{{ post.title }}" class="w-100 rounded">
-        <small class="d-block">{{ post.summary }}</small>
-    </div>
+
+    <figure class="post-featured-image">
+
+        <img
+            src="{{ post.thumbnail }}"
+            alt="{{ post.title }}"
+            class="w-100"
+        >
+
+    </figure>
+
     {% endif %}
 
-    {# <h2 class="my-4">{{ post.title }}</h2> #}
+    <!-- Texto da postagem -->
+    <div class="post-content">
 
-    <div class="alert alert-secondary mt-3 p-2 text-end">
-        <small><em>
-                Por {{ post.user.name|default:post.user.username }}
-                em {{ post.created_at|date:"d/m/Y \à\s H:i" }}.
-            </em></small>
+        {{ post.textbody|safe }}
+
     </div>
-
-    <div>{{ post.textbody|safe }}</div>
 
 </article>
 
 {# Comentários #}
 
 {% if post.allow_comments %}
-<section id="comments" class="mt-5">
+
+<section id="comments" class="post-comments mt-5">
+
+    <h3 class="comments-title">
+        <i class="bi bi-chat-left-text me-2"></i>
+        Comentários ({{ comments|length }})
+    </h3>
+
     <hr>
-    <h4 class="mb-3">Comentários ({{ comments|length }})</h4>
 
     {% if user.is_authenticated %}
+
     <form method="post" class="mb-4">
+
         {% csrf_token %}
+
         {{ form.text.label_tag }}
         {{ form.text }}
+
         {% for error in form.text.errors %}
         <div class="text-danger small">{{ error }}</div>
         {% endfor %}
-        <button type="submit" class="btn btn-primary mt-2">Comentar</button>
+
+        <button type="submit" class="btn btn-blog mt-3">
+            <i class="bi bi-send me-2"></i>
+            Enviar comentário
+        </button>
+
     </form>
+
     {% else %}
+
     <div class="alert alert-info">
-        <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Faça login</a> para comentar.
+        <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal">
+            Faça login
+        </a>
+        para comentar.
     </div>
+
     {% endif %}
 
     <hr>
+
     {% for comment in comments %}
-    <div class="card mb-3">
+
+    <div class="card comment-card mb-3">
+
         <div class="card-body">
-            <p class="card-text">{{ comment.text|linebreaksbr }}</p>
+            <p class="card-text">
+                {{ comment.text|linebreaksbr }}
+            </p>
         </div>
+
         <div class="card-footer text-muted small">
+            <i class="bi bi-person me-1"></i>
             {{ comment.user.name|default:comment.user.username }}
-            em {{ comment.created_at|date:"d/m/Y \à\s H:i" }}
+
+            <span class="mx-2">|</span>
+
+            <i class="bi bi-calendar3 me-1"></i>
+            {{ comment.created_at|date:"d/m/Y \à\s H:i" }}
         </div>
+
     </div>
+
     {% empty %}
-    <p class="text-muted">Ainda não há comentários. Seja o primeiro!</p>
+
+    <p class="text-muted">
+        Ainda não há comentários. Seja o primeiro!
+    </p>
+
     {% endfor %}
+
 </section>
+
 {% else %}
+
 <hr>
-<p class="text-center"><em>Comentários bloqueados nesta postagem.</em></p>
+
+<p class="text-center text-muted">
+    <em>Comentários bloqueados nesta postagem.</em>
+</p>
+
 {% endif %}
+
 {% endblock %}
+
 
 {% block aside %}
 

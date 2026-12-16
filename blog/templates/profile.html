@@ -1,100 +1,250 @@
-{# blog\templates\profile.html #}
+
+{# blog/templates/profile.html #}
+
 {% extends '_base.html' %}
 {% load static %}
 {% load blog_tags %}
+
 {% block content %}
 
-<section>
-    {# <h2 class="pb-3">{{ user.name | default:user.username }}</h2> #}
-    <div class="profile-auto-width bg-body-secondary ps-sm-3 pt-md-3 rounded">
-        <div class="row">
-            <div class="col-12 col-md-4 d-flex align-items-center justify-content-center">
-                <img src="{{ user.image_url }}" alt="{{ user.name|default:user.username }}" class="img-fluid">
-            </div>
-            <div class="col-12 col-md-8 p-3">
-                <ul>
-                    <li><strong>Nome:</strong> {{ user.name | default:user.username }}</li>
-                    <li><strong>E-mail:</strong> {{ user.email }}</li>
-                    <li><strong>Cadastro:</strong> {{ user.date_joined|date:"d/m/Y" }}</li>
-                    <li><strong>Último login:</strong> {{ user.last_login|date:"d/m/Y" }}</li>
-                    <li><strong>Nascimento:</strong> {{ user.birth_date|date:"d/m/Y"|default:"Não informada" }}</li>
-                </ul>
-            </div>
-        </div>
+<section class="user-profile">
+
+    <!-- Cabeçalho do perfil -->
+    <div class="profile-heading mb-4">
+        <span class="home-eyebrow">ÁREA DO USUÁRIO</span>
+        <h2>Meu perfil</h2>
+        <p>Gerencie suas informações e acompanhe suas publicações.</p>
     </div>
-</section>
 
-<hr>
-<div class="text-center d-flex justify-content-around">
-    <a href="{% url 'edit_profile' %}" class="btn btn-primary">
-        <i class="bi bi-pencil-square"></i> Editar perfil
-    </a>
-    <a href="{% url 'password_change' %}" class="btn btn-warning">
-        <i class="bi bi-file-lock"></i> Alterar Senha
-    </a>
-    <form method="post" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-danger">
-            <i class="bi bi-box-arrow-right"></i> Sair / Logout
-        </button>
-    </form>
-</div>
-<hr>
+    <!-- Cartão principal do perfil -->
+    <div class="profile-card mb-4">
 
-<section>
-    <h3 class="mb-4">Suas Postagens</h3>
-    <div class="row mt-3">
-        {% for post in posts %}
-        <div class="pb-3 col-12 col-sm-6 col-lg-4">
-            <div class="card h-100">
-                <img class="card-img-top w-100" src="{{ post.thumbnail }}" alt="{{ post.title }}">
-                <div class="card-body d-flex flex-column gap-3">
-                    <h5 class="card-title">{{ post.title }}</h5>
-                    <p class="card-text flex-grow-1">{{ post.summary }}</p>
-                </div>
-                <div class="card-footer d-grid text-center">
-                    <a href="{% url 'post_detail' id=post.id %}">Ver post</a>
-                </div>
+        <div class="row align-items-center g-4">
+
+            <!-- Foto -->
+            <div class="col-12 col-md-4 text-center">
+
+                <img
+                    src="{{ user.image_url }}"
+                    alt="{{ user.name|default:user.username }}"
+                    class="profile-avatar"
+                >
+
+                <h3 class="profile-name mt-3">
+                    {{ user.name|default:user.username }}
+                </h3>
+
+                <span class="profile-username">
+                    @{{ user.username }}
+                </span>
+
             </div>
+
+            <!-- Informações -->
+            <div class="col-12 col-md-8">
+
+                <h4 class="profile-info-title">
+                    <i class="bi bi-person-lines-fill me-2"></i>
+                    Informações pessoais
+                </h4>
+
+                <div class="profile-info-list">
+
+                    <div class="profile-info-item">
+                        <span>Nome</span>
+                        <strong>{{ user.name|default:user.username }}</strong>
+                    </div>
+
+                    <div class="profile-info-item">
+                        <span>E-mail</span>
+                        <strong>{{ user.email|default:"Não informado" }}</strong>
+                    </div>
+
+                    <div class="profile-info-item">
+                        <span>Data de cadastro</span>
+                        <strong>{{ user.date_joined|date:"d/m/Y" }}</strong>
+                    </div>
+
+                    <div class="profile-info-item">
+                        <span>Último acesso</span>
+                        <strong>
+                            {{ user.last_login|date:"d/m/Y"|default:"Ainda não registrado" }}
+                        </strong>
+                    </div>
+
+                    <div class="profile-info-item">
+                        <span>Data de nascimento</span>
+                        <strong>
+                            {{ user.birth_date|date:"d/m/Y"|default:"Não informada" }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
-        {% empty %}
-        <p class="text-center">Este usuário ainda não publicou nenhuma postagem.</p>
-        {% endfor %}
+
     </div>
-</section>
-{% endblock %}
 
-{% block aside %}
-<aside>
+    <!-- Botões de ações -->
+    <div class="profile-actions mb-5">
 
-    <h5>Acesso Rápido</h5>
-    <div class="list-group mt-3">
-        <a href="{% url 'edit_profile' %}" class="list-group-item list-group-item-action">
-            <i class="bi bi-pencil-square"></i> <span>Editar perfil</span>
+        <a href="{% url 'edit_profile' %}" class="btn btn-blog">
+            <i class="bi bi-pencil-square me-2"></i>
+            Editar perfil
         </a>
-        <a href="{% url 'password_change' %}" class="list-group-item list-group-item-action">
-            <i class="bi bi-file-lock"></i> <span>Alterar Senha</span>
+
+        <a href="{% url 'password_change' %}" class="btn btn-profile-secondary">
+            <i class="bi bi-shield-lock me-2"></i>
+            Alterar senha
         </a>
-        <form method="post" action="{% url 'logout' %}" class="list-group-item list-group-item-action">
+
+        <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
-            <button type="submit" class="btn p-0">
-                <i class="bi bi-box-arrow-right"></i> Sair / Logout
+            <button type="submit" class="btn btn-profile-danger">
+                <i class="bi bi-box-arrow-right me-2"></i>
+                Sair da conta
             </button>
         </form>
+
     </div>
 
-    &nbsp;
-    <h5>Veja Também</h5>
-    {% random_posts as random %}
+    <!-- Postagens do usuário -->
+    <section class="profile-posts">
+
+        <div class="profile-section-heading">
+            <div>
+                <span class="home-eyebrow">CONTEÚDO</span>
+                <h3>Suas postagens</h3>
+            </div>
+            <span class="profile-post-label">
+                {{ posts|length }} publicações
+            </span>
+        </div>
+
+        <div class="row g-4 mt-1">
+
+            {% for post in posts %}
+
+            <div class="col-12 col-sm-6 col-lg-4">
+
+                <article class="card blog-card h-100">
+
+                    <div class="blog-card-image">
+                        <img
+                            src="{{ post.thumbnail }}"
+                            alt="{{ post.title }}"
+                            class="card-img-top"
+                        >
+                    </div>
+
+                    <div class="card-body d-flex flex-column">
+
+                        <h4 class="card-title blog-card-title">
+                            {{ post.title }}
+                        </h4>
+
+                        <p class="card-text blog-card-summary flex-grow-1">
+                            {{ post.summary }}
+                        </p>
+
+                        <a
+                            href="{% url 'post_detail' id=post.id %}"
+                            class="btn btn-blog mt-3"
+                        >
+                            Ver postagem
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12">
+                <div class="empty-posts">
+                    <i class="bi bi-journal-x"></i>
+                    <h3>Nenhuma postagem publicada</h3>
+                    <p>Este usuário ainda não publicou nenhuma postagem.</p>
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}
+
+
+{% block aside %}
+
+<aside class="profile-sidebar">
+
+    <h5>
+        <i class="bi bi-lightning-charge me-2"></i>
+        Acesso rápido
+    </h5>
+
     <div class="list-group mt-3">
+
+        <a href="{% url 'edit_profile' %}"
+            class="list-group-item list-group-item-action">
+            <i class="bi bi-pencil-square me-2"></i>
+            Editar perfil
+        </a>
+
+        <a href="{% url 'password_change' %}"
+            class="list-group-item list-group-item-action">
+            <i class="bi bi-shield-lock me-2"></i>
+            Alterar senha
+        </a>
+
+        <form method="post" action="{% url 'logout' %}"
+            class="list-group-item">
+            {% csrf_token %}
+            <button type="submit" class="profile-sidebar-logout">
+                <i class="bi bi-box-arrow-right me-2"></i>
+                Sair da conta
+            </button>
+        </form>
+
+    </div>
+
+    <h5 class="mt-4">
+        <i class="bi bi-stars me-2"></i>
+        Veja também
+    </h5>
+
+    {% random_posts as random %}
+
+    <div class="list-group mt-3">
+
         {% for p in random %}
-        <a href="{% url 'post_detail' id=p.id%}"
-            class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-            <img src="{{ p.thumbnail }}" alt="{{ p.title }}" class="img-fluid search-img-aside rounded">
+
+        <a
+            href="{% url 'post_detail' id=p.id %}"
+            class="list-group-item list-group-item-action d-flex align-items-center gap-2"
+        >
+            <img
+                src="{{ p.thumbnail }}"
+                alt="{{ p.title }}"
+                class="img-fluid search-img-aside rounded"
+            >
             <small>{{ p.title }}</small>
         </a>
+
         {% endfor %}
+
     </div>
 
 </aside>
+
 {% endblock %}

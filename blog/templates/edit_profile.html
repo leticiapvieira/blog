@@ -1,74 +1,169 @@
-{# blog\templates\edit_profile.html #}
+
+{# blog/templates/edit_profile.html #}
 
 {% extends '_base.html' %}
 {% load blog_tags %}
+
 {% block content %}
 
-{# <h2 class="mb-4">Editar perfil</h2> #}
+<section class="edit-profile-section">
 
-<p>Altere somente os campos necessários para editar seu perfil. Deixe os outros como estão...</p>
+    <!-- Cabeçalho -->
+    <div class="edit-profile-heading mb-4">
 
-<div class="container-form">
-    <form method="POST" enctype="multipart/form-data">
+        <span class="home-eyebrow">CONFIGURAÇÕES DA CONTA</span>
 
-        {% csrf_token %}
+        <h2>Editar perfil</h2>
 
-        {% for field in form %}
+        <p>
+            Atualize suas informações pessoais e mantenha seu perfil sempre atualizado.
+        </p>
 
-        <div class="mb-3">
+    </div>
 
-            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    <!-- Formulário -->
+    <div class="edit-profile-card">
 
-            {% if field.name == 'image' %}
-            {% if field.value %}
-            <div class="mb-2 text-center profile-edit-image">
-                <img src="{{ field.value.url }}" alt="Foto atual" class="img-thumbnail">
+        <div class="edit-profile-card-heading">
+            <i class="bi bi-person-gear"></i>
+            <h3>Seus dados pessoais</h3>
+        </div>
+
+        <p class="edit-profile-instruction">
+            Altere somente os campos necessários. Os demais podem permanecer como estão.
+        </p>
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="profile-edit-form"
+        >
+
+            {% csrf_token %}
+
+            <!-- Erros gerais do formulário -->
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
             </div>
             {% endif %}
-            {% endif %}
 
-            {{ field }}
+            {% for field in form %}
 
-            {% if field.help_text %}
-            <div class="form-text">{{ field.help_text }}</div>
-            {% endif %}
+            <div class="edit-profile-field">
 
-            {% for error in field.errors %}
-            <div class="text-danger">{{ error }}</div>
+                <label
+                    class="form-label"
+                    for="{{ field.id_for_label }}"
+                >
+                    {{ field.label }}
+
+                    {% if field.field.required %}
+                    <span class="text-danger">*</span>
+                    {% endif %}
+                </label>
+
+                <!-- Foto atual -->
+                {% if field.name == 'image' %}
+
+                    {% if field.value %}
+                    <div class="current-profile-image mb-3">
+                        <img
+                            src="{{ field.value.url }}"
+                            alt="Foto atual do perfil"
+                        >
+                        <span>Foto atual do perfil</span>
+                    </div>
+                    {% endif %}
+
+                {% endif %}
+
+                {{ field }}
+
+                <!-- Ajuda do campo -->
+                {% if field.help_text %}
+                <div class="form-text">
+                    {{ field.help_text }}
+                </div>
+                {% endif %}
+
+                <!-- Erros de validação -->
+                {% for error in field.errors %}
+                <div class="text-danger small mt-1">
+                    <i class="bi bi-exclamation-circle me-1"></i>
+                    {{ error }}
+                </div>
+                {% endfor %}
+
+            </div>
+
             {% endfor %}
 
-        </div>
+            <!-- Botões -->
+            <div class="edit-profile-actions">
 
-        {% endfor %}
+                <button type="submit" class="btn btn-blog">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Salvar alterações
+                </button>
 
-        <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary"><i class="bi bi-check-circle"></i> Salvar</button>
-            <a href="{% url 'profile' %}" class="btn btn-secondary">Cancelar</a>
-        </div>
+                <a href="{% url 'profile' %}" class="btn btn-edit-cancel">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Cancelar
+                </a>
 
-    </form>
-</div>
+            </div>
 
-<script>
+        </form>
 
-</script>
+    </div>
+
+</section>
 
 {% endblock %}
 
-{% block aside %}
-<aside>
 
-    <h5>Mais de {{ user.username }}</h5>
+{% block aside %}
+
+<aside class="profile-sidebar">
+
+    <h5>
+        <i class="bi bi-journal-text me-2"></i>
+        Mais de {{ user.username }}
+    </h5>
+
     {% random_posts_by_author author=user as more %}
+
     <div class="list-group mt-3">
+
         {% for p in more %}
-        <a href="{% url 'post_detail' id=p.id%}"
-            class="list-group-item list-group-item-action d-flex align-items-center gap-2">
-            <img src="{{ p.thumbnail }}" alt="{{ p.title }}" class="img-fluid search-img-aside rounded">
+
+        <a
+            href="{% url 'post_detail' id=p.id %}"
+            class="list-group-item list-group-item-action d-flex align-items-center gap-2"
+        >
+            <img
+                src="{{ p.thumbnail }}"
+                alt="{{ p.title }}"
+                class="img-fluid search-img-aside rounded"
+            >
+
             <small>{{ p.title }}</small>
+
         </a>
+
+        {% empty %}
+
+        <p class="text-muted small">
+            Nenhuma postagem encontrada.
+        </p>
+
         {% endfor %}
+
     </div>
 
 </aside>
+
 {% endblock %}
